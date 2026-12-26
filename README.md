@@ -1,6 +1,8 @@
 # jinyong-fiction-craft-skill
 
-**[v1.3.0](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/releases/tag/v1.3.0)** · 用金庸六部小说的语言和叙事手法辅助中文小说创作与改稿。收录四份指南和 **17 篇结构精读**，语料统计覆盖 **232 回、约 471 万汉字、46,264 段正文**。
+**[v1.3.1](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/releases/tag/v1.3.1)** · 用金庸六部小说的语言和叙事手法辅助中文小说创作与改稿。收录四份指南和 **17 篇结构精读**，语料统计覆盖 **232 回、约 471 万汉字、46,264 段正文**。
+
+[安装与验证](#安装与验证) · [完整改稿示例](examples/choosing-a-method.md) · [提交使用反馈](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/issues/new?template=usage-feedback.yml)
 
 ## 选择文体
 
@@ -11,12 +13,35 @@
 
 ---
 
-## 快速上手（开箱即用，无需本地原书）
+## 安装与验证
 
-[下载 v1.3.0 压缩包](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/archive/refs/tags/v1.3.0.zip)，解压后保留完整目录。使用能读取本地文件的 Agent 时，把下面第一行换成本机的实际路径，再附上原稿。
+使用指南和细读无需自备原书。以下两种方式任选一种，保留完整目录，单独复制 `SKILL.md` 会丢失配套材料。
+
+### 在 Codex 项目中安装
+
+在写作项目根目录执行以下命令，按标签安装 v1.3.1。已有同名目录时请先检查版本和本地改动，避免覆盖。
+
+```sh
+mkdir -p .agents/skills
+git clone --branch v1.3.1 --depth 1 https://github.com/SleepyLGod/jinyong-fiction-craft-skill.git .agents/skills/jinyong-fiction-craft
+```
+
+按标签克隆时，Git 可能提示 `detached HEAD`。在该项目中打开 Codex，用 `$jinyong-fiction-craft` 选择技能。若找不到，检查 `.agents/skills/jinyong-fiction-craft/SKILL.md` 是否存在、是否多嵌套了一层目录，再重新打开项目。
+
+可选的首次查例提问如下。
+
+> 使用 $jinyong-fiction-craft，选非古风。查 LCJ-R，指出细读文件路径和一处书源定位。两个人继续合作，能否说明已经和好？先不写小说。
+
+可对照[现代指南](guides/04-modern-adaptation.md#熟人之间哪些事还照旧)和 [LCJ-R](chapters/lcj-gift-and-trust.md) 核查。该例在《连城诀》第八回，分食与继续合作并不足以确认两人已经和好。能复述答案也可能只是读过这段说明，判断实际读取情况要看工具记录。
+
+详见[安装验证记录与范围](docs/installation.md)和 [Codex 官方说明](https://learn.chatgpt.com/docs/build-skills)。
+
+### 解压后按路径调用
+
+[下载 v1.3.1 压缩包](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/archive/refs/tags/v1.3.1.zip)。使用能读取本地文件的 Agent 时，把第一行换成解压后的实际路径，再附上原稿。
 
 ```text
-请使用 /你的解压路径/jinyong-fiction-craft-skill-1.3.0/SKILL.md，选非古风。
+请使用 /你的解压路径/jinyong-fiction-craft-skill-1.3.1/SKILL.md，选非古风。
 两个人还在生对方的气，但今晚得把活干完。
 请只改最后一段，保留第一人称和原有分工，不替他们决定是否和好。
 ```
@@ -35,6 +60,29 @@
 - **非古风开关指南**：
   - [guides/04-modern-adaptation.md](guides/04-modern-adaptation.md) — 现代白话中的详略、幽默、信息差、互动与细节，怎样按人物处境选择写法
 - **进阶结构精读库（17 篇，按需查阅）**：[`chapters/`](chapters/)（涵盖关系信任、称呼内省、危局旧习、措辞进退、接话应声、误读证据链、多人同场杠杆、多线救援等）
+
+## 使用反馈
+
+[填写一次使用反馈](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/issues/new?template=usage-feedback.yml)或[查看表单字段](.github/ISSUE_TEMPLATE/usage-feedback.yml)。安装失败、写法有用、没帮助或改差了都可以反馈。写明版本与使用环境、原始任务、第一次结果和具体得失即可。
+
+如果遇到文体混用，请写明希望用哪种文体，以及哪句话出了问题。读取记录和可能原因选填，不必评分、重跑或自行归因。**Issue 公开可见**，请勿上传原书、私密稿件或含有个人信息的日志。
+
+## 维护检查
+
+在仓库或解压目录的根目录运行以下命令。使用 Python 3.11，只需标准库，无需原书或模型账号。
+
+```sh
+python3 -B scripts/check_skill.py
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+```
+
+[GitHub Actions](.github/workflows/check.yml) 在推送到 `main`、提交 PR 或手动触发时执行同样的两项检查。检查覆盖入口与版本、文体对应的指南、17 篇细读、相对链接与锚点、六份来源清单的 232 回、完整定位的段号范围，以及打包文件和许可标识。语料统计脚本用自编短文本做回归。
+
+完整定位形如 `lcj:part0307:P0089–P0104`。自动检查只能按清单判断段号范围，简写和上下文仍需人工回查。检查通过不能证明原文解释准确、模型实际选对了文体或改稿效果更好。
+
+## v1.3.1 更新说明
+
+增加 Codex 项目内安装说明与发现验证、自动检查、回归测试和使用反馈入口。保留原有双开关、四份指南、17 篇细读和六份来源清单。
 
 ## v1.3.0 更新说明
 
@@ -65,8 +113,8 @@
 
 | 材料 | 适用范围 |
 |---|---|
-| 原创指南、细读、示例、说明与资料编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 允许分享、改编和商用，分享时须适当署名、提供许可链接并标明修改。 |
-| `scripts/` 下的脚本 | [MITNC-1.0](LICENSES/MITNC-1.0.txt) 允许符合条件的使用者商用，明确排除 Anthropic 及第 2 条所列其他主体。 |
+| 原创指南、细读、示例、说明、资料编排与反馈模板 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 允许分享、改编和商用，分享时须适当署名、提供许可链接并标明修改。 |
+| `scripts/` 下的脚本、回归测试和 `.github/workflows/` 下的自动检查配置 | [MITNC-1.0](LICENSES/MITNC-1.0.txt) 允许符合条件的使用者商用，明确排除 Anthropic 及第 2 条所列其他主体。 |
 | 小说引文、回目及其他第三方受保护材料 | 不在上述授权范围内，详见[小说及第三方材料声明](THIRD_PARTY_NOTICE.md)。 |
 
 具体文件范围和署名示例见 [LICENSE](LICENSE)。脚本的排除条款不限制按 CC BY 4.0 使用原创文字。

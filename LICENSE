@@ -8,8 +8,8 @@ Copyright (c) 2026 SleepyLGod and contributors
 
 适用 Creative Commons Attribution 4.0 International（CC BY 4.0）。
 范围包括 README.md、SKILL.md、guides/、chapters/、examples/、docs/ 中的
-原创文字，sources/ 中的原创说明与编排，以及本说明和 THIRD_PARTY_NOTICE.md
-中的原创文字。
+原创文字，sources/ 中的原创说明与编排，.github/ISSUE_TEMPLATE/ 中的反馈模板，
+以及本说明和 THIRD_PARTY_NOTICE.md 中的原创文字。
 
 分享原文或改编内容时，请按许可适当署名，保留相关声明，提供许可链接并标明修改。
 下面以删改后再分享为例，署名可按实际使用情况调整。
@@ -20,9 +20,10 @@ Copyright (c) 2026 SleepyLGod and contributors
 完整条款见 [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)
 及 [Creative Commons 官方文本](https://creativecommons.org/licenses/by/4.0/legalcode.en)。
 
-## 脚本
+## 脚本、测试与自动检查配置
 
-scripts/ 下的项目脚本适用 MIT + NO CLAUDE License（MITNC-1.0，
+scripts/ 下的项目脚本、回归测试和 .github/workflows/ 下的自动检查配置
+适用 MIT + NO CLAUDE License（MITNC-1.0，
 SPDX 标识为 LicenseRef-MITNC-1.0）。第 2 条明确排除 Anthropic, PBC
 及条款界定的其他主体。复制时须按第 1 条保留版权声明、许可声明和第 2 条。
 再分发、再许可及衍生作品仍受第 2 条约束。该限制不适用于上列按 CC BY 4.0
