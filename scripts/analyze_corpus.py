@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 SleepyLGod and contributors
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Local corpus linguistic & style analyzer for user-supplied novel texts.
 
 Reads plain-text chapter files from a local directory (such as `.local/.../reader/`

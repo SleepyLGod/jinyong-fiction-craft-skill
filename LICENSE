@@ -1,0 +1,38 @@
+# 许可范围
+
+Copyright (c) 2026 SleepyLGod and contributors
+
+本项目按材料分别授权。每项许可仅覆盖贡献者有权授权的部分。
+
+## 原创文字与编排
+
+适用 Creative Commons Attribution 4.0 International（CC BY 4.0）。
+范围包括 README.md、SKILL.md、guides/、chapters/、examples/、docs/ 中的
+原创文字，sources/ 中的原创说明与编排，以及本说明和 THIRD_PARTY_NOTICE.md
+中的原创文字。
+
+分享原文或改编内容时，请按许可适当署名，保留相关声明，提供许可链接并标明修改。
+下面以删改后再分享为例，署名可按实际使用情况调整。
+
+> © 2026 SleepyLGod and contributors，[《金庸小说笔法与叙事工艺》](https://github.com/SleepyLGod/jinyong-fiction-craft-skill)，
+> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，有删改。
+
+完整条款见 [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)
+及 [Creative Commons 官方文本](https://creativecommons.org/licenses/by/4.0/legalcode.en)。
+
+## 脚本
+
+scripts/ 下的项目脚本适用 MIT + NO CLAUDE License（MITNC-1.0，
+SPDX 标识为 LicenseRef-MITNC-1.0）。第 2 条明确排除 Anthropic, PBC
+及条款界定的其他主体。复制时须按第 1 条保留版权声明、许可声明和第 2 条。
+再分发、再许可及衍生作品仍受第 2 条约束。该限制不适用于上列按 CC BY 4.0
+授权的文字。
+
+完整条款见 [LICENSES/MITNC-1.0.txt](LICENSES/MITNC-1.0.txt)。
+
+## 小说引文及其他第三方材料
+
+两项许可均不涵盖金庸小说引文、原著回目或其他第三方受保护的内容。
+具体范围见 [THIRD_PARTY_NOTICE.md](THIRD_PARTY_NOTICE.md)。
+本项目不对事实、通用方法或依法可自由使用的内容主张额外权利。
+LICENSES/ 内的许可文本保留各自的声明和条款。

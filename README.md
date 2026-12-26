@@ -55,8 +55,17 @@
 
 早期整理和覆盖记录见[首轮试点](docs/pilot-review.md)、[两书整理](docs/two-books-batch.md)与[三书整理](docs/three-books-batch.md)。书例的取舍是编辑分析，示例和统计数据都不能证明成稿质量稳定提高。
 
-## 版权说明与本地自备书源扩展
+## 本地自备书源
 
 - 本仓库**不包含**任何金庸小说原始电子书文件或受版权保护的大段原文；`.gitignore` 已默认忽略 `data/` 与 `.local/`，防止误提交版权语料。
 - 如你个人合法拥有电子书，并希望在本地扩展语料统计，可参考 [docs/local-corpus.md](docs/local-corpus.md) 并运行零外部依赖脚本 [scripts/analyze_corpus.py](scripts/analyze_corpus.py)（输出指标为近似参考统计）。
-- 仓库公开供审阅，原创分析和脚本的发布许可尚未选定。详见[小说及第三方材料声明](THIRD_PARTY_NOTICE.md)。
+
+## 许可
+
+| 材料 | 适用范围 |
+|---|---|
+| 原创指南、细读、示例、说明与资料编排 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 允许分享、改编和商用，分享时须适当署名、提供许可链接并标明修改。 |
+| `scripts/` 下的脚本 | [MITNC-1.0](LICENSES/MITNC-1.0.txt) 允许符合条件的使用者商用，明确排除 Anthropic 及第 2 条所列其他主体。 |
+| 小说引文、回目及其他第三方受保护材料 | 不在上述授权范围内，详见[小说及第三方材料声明](THIRD_PARTY_NOTICE.md)。 |
+
+具体文件范围和署名示例见 [LICENSE](LICENSE)。脚本的排除条款不限制按 CC BY 4.0 使用原创文字。
