@@ -51,7 +51,7 @@ body:
     id: evidence
     attributes:
       label: 读取记录与其他证据（选填）
-      description: 如果已有记录，请注明实际读取的指南、细读编号、报错或截断。模型自述、工具记录和个人推测请分开写。
+      description: 如果已有记录，请注明实际读取的指南、专题或细读编号，以及遇到的报错或截断。模型自述、工具记录和个人推测请分开写。
       placeholder: "例如，明确选了非古风，实际读了哪些文件？同一问题发生过几次？不知道就留空。"
   - type: dropdown
     id: possible_cause

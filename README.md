@@ -1,6 +1,6 @@
 # jinyong-fiction-craft-skill
 
-**[v1.3.1](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/releases/tag/v1.3.1)** · 用金庸六部小说的语言和叙事手法辅助中文小说创作与改稿。收录四份指南和 **17 篇结构精读**，语料统计覆盖 **232 回、约 471 万汉字、46,264 段正文**。
+**[v1.4.0](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/releases/tag/v1.4.0)** · 用金庸六部小说的语言和叙事手法辅助中文小说创作与改稿。收录四份指南、七篇选读专题和 **17 篇结构精读**，语料统计覆盖 **232 回、约 471 万汉字、46,264 段正文**。
 
 [安装与验证](#安装与验证) · [完整改稿示例](examples/choosing-a-method.md) · [提交使用反馈](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/issues/new?template=usage-feedback.yml)
 
@@ -15,15 +15,15 @@
 
 ## 安装与验证
 
-使用指南和细读无需自备原书。以下两种方式任选一种，保留完整目录，单独复制 `SKILL.md` 会丢失配套材料。
+使用指南、专题和细读无需自备原书。以下两种方式任选一种，保留完整目录，单独复制 `SKILL.md` 会丢失配套材料。
 
 ### 在 Codex 项目中安装
 
-在写作项目根目录执行以下命令，按标签安装 v1.3.1。已有同名目录时请先检查版本和本地改动，避免覆盖。
+在写作项目根目录执行以下命令，按标签安装 v1.4.0。已有同名目录时请先检查版本和本地改动，避免覆盖。
 
 ```sh
 mkdir -p .agents/skills
-git clone --branch v1.3.1 --depth 1 https://github.com/SleepyLGod/jinyong-fiction-craft-skill.git .agents/skills/jinyong-fiction-craft
+git clone --branch v1.4.0 --depth 1 https://github.com/SleepyLGod/jinyong-fiction-craft-skill.git .agents/skills/jinyong-fiction-craft
 ```
 
 按标签克隆时，Git 可能提示 `detached HEAD`。在该项目中打开 Codex，用 `$jinyong-fiction-craft` 选择技能。若找不到，检查 `.agents/skills/jinyong-fiction-craft/SKILL.md` 是否存在、是否多嵌套了一层目录，再重新打开项目。
@@ -38,10 +38,10 @@ git clone --branch v1.3.1 --depth 1 https://github.com/SleepyLGod/jinyong-fictio
 
 ### 解压后按路径调用
 
-[下载 v1.3.1 压缩包](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/archive/refs/tags/v1.3.1.zip)。使用能读取本地文件的 Agent 时，把第一行换成解压后的实际路径，再附上原稿。
+[下载 v1.4.0 压缩包](https://github.com/SleepyLGod/jinyong-fiction-craft-skill/archive/refs/tags/v1.4.0.zip)。使用能读取本地文件的 Agent 时，把第一行换成解压后的实际路径，再附上原稿。
 
 ```text
-请使用 /你的解压路径/jinyong-fiction-craft-skill-1.3.1/SKILL.md，选非古风。
+请使用 /你的解压路径/jinyong-fiction-craft-skill-1.4.0/SKILL.md，选非古风。
 两个人还在生对方的气，但今晚得把活干完。
 请只改最后一段，保留第一人称和原有分工，不替他们决定是否和好。
 ```
@@ -50,15 +50,17 @@ git clone --branch v1.3.1 --depth 1 https://github.com/SleepyLGod/jinyong-fictio
 
 ## 按问题选读
 
-日常创作和润色先读对应文体的指南。要诊断人物为何改口、关系怎样变化或跨场情节如何接续，可从入口或指南进入相关细读，比较书中条件与当前稿件。
+日常创作和润色先读对应文体的指南。想比较几种写法，按问题打开同一文体的专题。想追查书中一次转折怎样成立，可从入口或指南直达细读。
 
 - **总入口、双开关与双线终检**：[SKILL.md](SKILL.md)
 - **古风开关指南（默认）**：
   - [guides/01-voice-and-lexicon.md](guides/01-voice-and-lexicon.md) — 六书文风、段落节奏与词表，谁先知道内情、何时补说明、怎样写反讽
   - [guides/02-character-and-dialogue.md](guides/02-character-and-dialogue.md) — 人物出场与江湖声口，心理转折怎样写、对方的回应怎样改变说法和关系
   - [guides/03-action-and-scenery.md](guides/03-action-and-scenery.md) — 打斗、风物与章回节奏，怎样写等待、交替推进多线、接续情节与收束回末
+  - **古风专题**　[旁白与节奏](topics/classical/narrator-and-rhythm.md) · [人物声口](topics/classical/character-voice.md) · [动作与感知](topics/classical/perception-and-details.md) · [旧物与章回接续](topics/classical/plot-and-chapters.md)
 - **非古风开关指南**：
   - [guides/04-modern-adaptation.md](guides/04-modern-adaptation.md) — 现代白话中的详略、幽默、信息差、互动与细节，怎样按人物处境选择写法
+  - **现代专题**　[叙述与接话](topics/modern/narration-and-dialogue.md) · [动作与细节](topics/modern/actions-and-details.md) · [物件与情节](topics/modern/objects-and-plot.md)
 - **进阶结构精读库（17 篇，按需查阅）**：[`chapters/`](chapters/)（涵盖关系信任、称呼内省、危局旧习、措辞进退、接话应声、误读证据链、多人同场杠杆、多线救援等）
 
 ## 使用反馈
@@ -76,9 +78,15 @@ python3 -B scripts/check_skill.py
 python3 -B -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-[GitHub Actions](.github/workflows/check.yml) 在推送到 `main`、提交 PR 或手动触发时执行同样的两项检查。检查覆盖入口与版本、文体对应的指南、17 篇细读、相对链接与锚点、六份来源清单的 232 回、完整定位的段号范围，以及打包文件和许可标识。语料统计脚本用自编短文本做回归。
+[GitHub Actions](.github/workflows/check.yml) 在推送到 `main`、提交 PR 或手动触发时执行同样的两项检查。检查覆盖入口与版本、文体对应的指南与专题、17 篇细读的直达链接、相对链接与锚点、六份来源清单的 232 回、完整定位的段号范围，以及打包文件和许可标识。语料统计脚本用自编短文本做回归。
 
 完整定位形如 `lcj:part0307:P0089–P0104`。自动检查只能按清单判断段号范围，简写和上下文仍需人工回查。检查通过不能证明原文解释准确、模型实际选对了文体或改稿效果更好。
+
+## v1.4.0 更新说明
+
+- 保留古风与非古风双开关。将四份指南中的深入分析分为四篇古风专题和三篇现代专题，按写作问题选读。两种文体都可直接查阅原有的 17 篇细读。
+- 古风指南保留借话解围的例子，现代指南补回顺着对方的话推演后果的反讽写法。补出语序、对举的入口，修正韦小宝掷骰和岳不群误会来客两处提示。
+- 自动检查新增专题文件、指南入口和跨文体链接核对。更新安装说明、使用反馈模板及专题的许可范围说明。
 
 ## v1.3.1 更新说明
 
@@ -113,7 +121,7 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
 | 材料 | 适用范围 |
 |---|---|
-| 原创指南、细读、示例、说明、资料编排与反馈模板 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 允许分享、改编和商用，分享时须适当署名、提供许可链接并标明修改。 |
+| 原创指南、专题、细读、示例、说明、资料编排与反馈模板 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 允许分享、改编和商用，分享时须适当署名、提供许可链接并标明修改。 |
 | `scripts/` 下的脚本、回归测试和 `.github/workflows/` 下的自动检查配置 | [MITNC-1.0](LICENSES/MITNC-1.0.txt) 允许符合条件的使用者商用，明确排除 Anthropic 及第 2 条所列其他主体。 |
 | 小说引文、回目及其他第三方受保护材料 | 不在上述授权范围内，详见[小说及第三方材料声明](THIRD_PARTY_NOTICE.md)。 |
 
