@@ -35,6 +35,17 @@ CLASSICAL = {
     "guides/03-action-and-scenery.md",
 }
 MODERN = {"guides/04-modern-adaptation.md"}
+CLASSICAL_TOPICS = {
+    "topics/classical/narrator-and-rhythm.md",
+    "topics/classical/character-voice.md",
+    "topics/classical/perception-and-details.md",
+    "topics/classical/plot-and-chapters.md",
+}
+MODERN_TOPICS = {
+    "topics/modern/narration-and-dialogue.md",
+    "topics/modern/actions-and-details.md",
+    "topics/modern/objects-and-plot.md",
+}
 BOOKS = {"lcj": 12, "sdyx": 40, "xajh": 40, "sdxl": 40, "tlbb": 50, "ldj": 50}
 LINK = re.compile(r"\[[^]\n]*\]\(([^)\n]+)\)")
 LOCATOR = re.compile(r"([a-z0-9]+):(part\d+):P(\d+)(?:[–-]P?(\d+))?")
@@ -65,7 +76,7 @@ def package_paths(root: Path) -> set[str]:
 def read_package(root: Path) -> dict[str, str]:
     """Validate the file list before reading any distributable content."""
     names = package_paths(root)
-    required = REQUIRED | CLASSICAL | MODERN
+    required = REQUIRED | CLASSICAL | MODERN | CLASSICAL_TOPICS | MODERN_TOPICS
     missing = required - names
     if missing:
         raise ValueError(f"missing required files: {sorted(missing)}")
@@ -139,7 +150,9 @@ def check_links(files: dict[str, str]) -> int:
     documents = {k: v for k, v in files.items() if k.endswith(".md") or k == "LICENSE"}
     anchors = {name: heading_ids(text) for name, text in documents.items()}
     directories = {posixpath.dirname(name) for name in files} - {""}
-    direct = set()
+    links: dict[str, set[str]] = {name: set() for name in documents}
+    classical = CLASSICAL | CLASSICAL_TOPICS
+    modern = MODERN | MODERN_TOPICS
     count = 0
     for name, text in documents.items():
         if re.search(r"/Users/|/private/|/tmp/|file://", text):
@@ -155,19 +168,26 @@ def check_links(files: dict[str, str]) -> int:
                 raise ValueError(f"{name}: invalid local link {match[1]}")
             if ref.fragment and unquote(ref.fragment) not in anchors.get(target, set()):
                 raise ValueError(f"{name}: missing anchor {match[1]}")
-            if (name in CLASSICAL and target in MODERN) or (name in MODERN and target in CLASSICAL):
-                raise ValueError(f"cross-mode guide link: {name} -> {target}")
-            if name == "SKILL.md":
-                direct.add(target)
+            if (name in classical and target in modern) or (name in modern and target in classical):
+                raise ValueError(f"cross-mode link: {name} -> {target}")
+            links[name].add(target)
             count += 1
+    direct = links["SKILL.md"]
     chapters = {p for p in files if p.startswith("chapters/")}
     if len(chapters) != 17 or not chapters <= direct:
         raise ValueError(f"expected 17 direct close readings, missing links: {sorted(chapters - direct)}")
-    for mode, expected in (("古风", CLASSICAL), ("非古风", MODERN)):
+    for mode, expected, topics in (
+        ("古风", CLASSICAL, CLASSICAL_TOPICS),
+        ("非古风", MODERN, MODERN_TOPICS),
+    ):
         rows = [line for line in files["SKILL.md"].splitlines()
                 if line.startswith("| **开关") and f"`{mode}`" in line]
         if len(rows) != 1 or {urlsplit(s).path for s in LINK.findall(rows[0])} != expected:
             raise ValueError(f"wrong guide selection for {mode}")
+        # A README link or a link from another topic is not a guide entry point.
+        missing = topics.difference(*(links[guide] for guide in expected))
+        if missing:
+            raise ValueError(f"{mode} topics missing guide links: {sorted(missing)}")
     return count
 
 
@@ -229,6 +249,7 @@ def check(root: Path = ROOT) -> dict[str, int | str]:
     links = check_links(files)
     chapters, refs = check_sources(files)
     return {"version": tag, "files": len(files), "local_links": links,
+            "topics": sum(name.startswith("topics/") for name in files),
             "novel_chapters": chapters, "full_locators": refs}
 
 

@@ -16,10 +16,10 @@ metadata:
 
 **用户指定的文体优先。** 写古代江湖，用户要求现代白话，就用 `非古风`。未指定文体或只说“像金庸一样写”时，现代题材（包括现代武侠）用 `非古风`，其余默认 `古风`。
 
-| 开关 | 何时激活 | 主读指南 | 隔离重点 |
-|---|---|---|---|
-| **开关 1：`古风`（默认 · 金庸武侠/江湖/古风）** | 指定古风、半文半白，或按默认文体写传统武侠、历史江湖等 | 必读 [语感、段落节奏、词表与叙述时机](guides/01-voice-and-lexicon.md)，写旁白时可看[怎样插话、打趣和转折](guides/01-voice-and-lexicon.md#narrator)。按场景加读 [人物心理、江湖声口与关系变化](guides/02-character-and-dialogue.md)、[打斗、风物、多线推进与章回衔接](guides/03-action-and-scenery.md)。从细节写人，可看[日常动作怎样显出体贴或顾虑](guides/03-action-and-scenery.md#everyday-actions)、[旧物怎样牵出心事和新发现](guides/03-action-and-scenery.md#returning-object) | **不读 `guides/04`**；以章回紧实块面为骨、突转处用短段顿挫（禁全篇均质网文碎段）；避开 AI 伪古风与突兀现代词 |
-| **开关 2：`非古风`（现代白话 / 都市 / 职场 / 悬疑 / 科幻）** | 指定“非古风 / 现代白话 / 不要古风词”，或未指定文体的现代题材 | 指南**只读** [04 现代白话、心理与情节推进](guides/04-modern-adaptation.md)。想写两人怎样相处，可先看[有了分歧还肯一起做什么、旧习里有何新发现、为谁破例或由谁想出办法](guides/04-modern-adaptation.md#modern-choices)。写谈话，比较[谁肯细听什么、笑处说不说破、谁早已知情](guides/04-modern-adaptation.md#长谈写多细旁白说多少)和[借话解围或反讽、被追问露底、因顾虑改口](guides/04-modern-adaptation.md#怎样接话应付追问或临时改口)。写细节，看[发现不便后怎样调整、怕露馅时怎样失手](guides/04-modern-adaptation.md#日常动作哪一步值得多写)、[等人时什么使他看入神、期限将至怎样留住盼头、松口气后听见什么](guides/04-modern-adaptation.md#怎样借景物写等待借声音写紧张过后的闲情)、[旧物让谁想起往事、让谁发现线索](guides/04-modern-adaptation.md#同一件旧物谁想起往事谁看出了新线索)。 | **不读 `guides/01–03`**；严守现代白话洁净度（禁用旧白话衔接词与武侠式对白标签）、去 AI 翻译腔与全知说教旁白 |
+| 开关 | 按问题选读指南 | 可选专题 |
+|---|---|---|
+| **开关 1 · `古风`** | 先读 [01 语感与节奏](guides/01-voice-and-lexicon.md)。写人物与对白加读 [02 声口与关系](guides/02-character-and-dialogue.md)，写打斗、日常动作、风物或章回加读 [03 动作与叙事](guides/03-action-and-scenery.md) | 只选 `topics/classical/`，不读 04 |
+| **开关 2 · `非古风`** | 指南只读 [04 现代白话与人物处境](guides/04-modern-adaptation.md)。沿用原稿视角和现代口吻，不搬古风词句或说书人点评 | 只选 `topics/modern/`，不读 01–03 |
 
 ---
 
@@ -31,8 +31,8 @@ metadata:
 
 ## 第三步：构思时按人物处境选写法（两个开关共用）
 
-- **日常创作、润色**　先读当前开关的指南。若已有合适的构思，或只需调口吻、节奏、用词，照指南直接写或改即可，不必打开 `chapters/`。
-- **深度诊断、改稿，或构思复杂关系**　若要弄清人物为什么偏在此刻改口、一次帮忙能改变多少信任，或前一场怎样影响下一场，可从指南或下方索引选读 `chapters/` 中最相关的 1–2 篇。对照书中转折前的处境和转折后对方的回应，看稿里有没有让这一步成立的条件。
+- **日常创作、润色**　当前指南足够时直接写。想比较几种写法的效果和适用条件，顺着指南里的问题选读同一文体的专题。
+- **诊断、改稿或复杂关系**　要追查人物为什么偏在此刻改口、一次帮忙能改变多少信任，或上一场怎样影响下一场，可从下方或指南直接读 `chapters/` 中相关的 1–2 篇。对照转折前的处境和转折后对方的回应，看稿里有没有让这一步成立的条件。两种文体共用细读，无需先读专题。
 
 **还没想好他会怎么做？** 同样要护人，[林震南](chapters/xajh-position-and-wording.md#protection-and-dignity)怕直说会伤儿子自尊，惹他出去逞强，便让他留下保护母亲。林夫人话说一半才会意，改口说自己犯了风湿，儿子便答应了。陆冠英怕示警反促人迎敌，另请人调解。想写受助者也有主意，看[水笙](chapters/lcj-gift-and-trust.md)收下两只鹰，连狄云自留的两只也拿去一起烤熟，再交还两只。
 
@@ -40,32 +40,22 @@ metadata:
 
 比较原案与书中写法时，想想换一种安排，谁会改变态度或行动，谁会多知道什么，又会损失哪层意味。有时只需改一句话或晚点交代缘由。原案更合适或须另添前史才能套用，就保留原案。无需另交比较过程。
 
-`非古风` 选例先看想写出什么。同样是替人做事，想写体贴，看他怎样发现对方还有哪一步不便。想写对方也有主意，看他接手后多做了哪一步。想写闹了别扭还得共事，看哪些事照做，两人却还避着什么。可借叙述时机、心理、互动与情节安排，保留现代视角和口吻，不搬古风词句与说书人点评。
-
 <a id="relations"></a>
 
 **人物关系、对白与分寸**
 
-- 做了一件好事，关系就突然好转？[LCJ-R 分食与退礼](chapters/lcj-gift-and-trust.md)，或看[狄云何时沉默、何时出头](chapters/lcj-gift-and-trust.md#同样想到身份高低为什么一次不肯开口一次偏要开口)。
-- [SDXL-L 同一称呼变重、联想与实情错开](chapters/sdxl-address-and-inner-life.md)，或看[欧阳锋传功与收手](chapters/sdxl-address-and-inner-life.md#叫过爸爸接下来教什么教不下去又怎么办)。
-- [SDXL-T 危局中重拾旧习](chapters/sdxl-intimacy-under-threat.md)，从[补衣两问](chapters/sdxl-intimacy-under-threat.md#两次问谁给他缝衣第二次有了眼前的答案)带出分别后的事。
-- [XAJH-I 林震南顾及儿子自尊](chapters/xajh-position-and-wording.md#protection-and-dignity)、[余沧海抢先发难，定逸转而回护仪琳](chapters/xajh-position-and-wording.md#stance-and-response)、[撤去阻拦才肯留下](chapters/xajh-position-and-wording.md#retreat-and-public-explanation)。
-- [LDJ-C 看脸色改口、纠正错音反而信了](chapters/ldj-disclosure-and-listener.md)，或[多说一句牵动听者心事](chapters/ldj-disclosure-and-listener.md#已经答应保密他为什么还要多说一句)。
-- [LDJ-L 接回断话、重复挑衅、争夺称谓](chapters/ldj-responding-to-words.md)。
-- [SDY-E 黄药师认错却不明说补过，陆冠英不直接示警](chapters/sdyx-admission.md#原文的安排)。
+- 做了一件好事，关系就突然好转？[LCJ-R 分食与退衣](chapters/lcj-gift-and-trust.md)。分工照旧，两人却还避着什么？
+- [SDXL-L 称呼变重、传功时收手](chapters/sdxl-address-and-inner-life.md) · [SDXL-T 危局中重拾旧习、补衣两问](chapters/sdxl-intimacy-under-threat.md)
+- [XAJH-I 顾及自尊、当众回护、撤去阻拦才肯留下](chapters/xajh-position-and-wording.md) · [SDY-E 补过不明说、担心示警反促人迎敌](chapters/sdyx-admission.md)
+- [LDJ-C 看脸色改口、多说一句触动听者](chapters/ldj-disclosure-and-listener.md) · [LDJ-L 接回断话、重复挑衅、争夺称谓](chapters/ldj-responding-to-words.md)
 
 **信息差、动作链与长线结构**
 
-- [LCJ-D 细节打断行动、照例发生的事迟迟不来](chapters/lcj-perception.md)。
-- [XAJH-D 感受被误读、心里回嘴、拒绝时听懂自己](chapters/xajh-perception-and-help.md)。
-- [LCJ-L 限定感知、人散收尾、同词转场](chapters/lcj-sentence-and-ending.md)。
-- [LCJ-C 双方误读动作、同句各指旧事](chapters/lcj-misreading.md)。
-- [LCJ-P 宝物挡得住什么](chapters/lcj-resource-limits.md)？[收衣申明清白获认可，分宝退让反招疑](chapters/lcj-resource-limits.md#送衣时丁典为什么再问分宝时戚长发为什么不信)。
-- [LCJ-N 目击新过程，凭跨章证据重认旧案](chapters/lcj-evidence-chain.md)。
-- [SDY-G 苦练仍失手](chapters/sdyx-learning.md)，或看[师父热心添难处、本领先在别处见效](chapters/sdyx-learning.md#回看第五回从练不成剑到一箭双雕再回到那一招)。
-- [XAJH-A 同场动作改变攻防、旁观者由迟疑到沉默](chapters/xajh-actions-and-leverage.md)。
-- [XAJH-N 验谱澄清误会、旧托付接出私交、山歌重响](chapters/xajh-score-chain.md)。
-- [TLBB-N 两路人不知情却互相帮忙](chapters/tlbb-separate-rescue-plans.md)、[老友提旧业引出计策](chapters/tlbb-separate-rescue-plans.md#谁先提起旧营生谁后来邀人入伙)、[搪塞引人查证](chapters/tlbb-separate-rescue-plans.md#金盒递出去以后谁先看懂谁当众说破)。
+- [LCJ-D 感知打断行动、等不到的回应](chapters/lcj-perception.md) · [XAJH-D 心里回嘴、说出口才听懂自己](chapters/xajh-perception-and-help.md)
+- [LCJ-L 限定感知、收尾与转场](chapters/lcj-sentence-and-ending.md) · [LCJ-C 动作互相误读、同句各指旧事](chapters/lcj-misreading.md)
+- [LCJ-P 宝物的限度、退让引起猜疑](chapters/lcj-resource-limits.md) · [SDY-G 苦练失手、本领先在别处见效](chapters/sdyx-learning.md)
+- [XAJH-A 同场攻防与旁观者](chapters/xajh-actions-and-leverage.md) · [TLBB-N 旧业引出计策、两路人无意中相助](chapters/tlbb-separate-rescue-plans.md)
+- [LCJ-N 依据新见闻重认旧案](chapters/lcj-evidence-chain.md) · [XAJH-N 验谱、旧托付接出私交、山歌重响](chapters/xajh-score-chain.md)
 
 ---
 

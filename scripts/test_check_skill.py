@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import posixpath
 import unittest
 from unittest.mock import patch
 
@@ -22,7 +23,8 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(checker.read_package(checker.ROOT), self.files)
 
     def test_private_files_cannot_pass_as_published_content(self) -> None:
-        for extra in ("data/book.epub", ".local/reader.txt", "sources/reader.txt", "private.md"):
+        for extra in ("data/book.epub", ".local/reader.txt", "sources/reader.txt",
+                      "private.md", "topics/modern/draft.md"):
             with self.subTest(path=extra), patch.object(
                 checker, "package_paths", return_value=set(self.files) | {extra}
             ):
@@ -65,6 +67,35 @@ class PackageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "cross-mode"):
                     checker.check_links({**self.files, path: routed})
 
+    def test_topic_files_must_ship(self) -> None:
+        for topic in checker.CLASSICAL_TOPICS | checker.MODERN_TOPICS:
+            with self.subTest(path=topic), patch.object(
+                checker, "package_paths", return_value=set(self.files) - {topic}
+            ):
+                with self.assertRaisesRegex(ValueError, "missing required files"):
+                    checker.read_package(checker.ROOT)
+
+    def test_topic_requires_a_guide_link_even_if_listed_in_readme(self) -> None:
+        for topic in checker.CLASSICAL_TOPICS | checker.MODERN_TOPICS:
+            files = self.files.copy()
+            for guide in checker.CLASSICAL | checker.MODERN:
+                files[guide] = checker.LINK.sub(
+                    lambda m: "" if m[1].split("#")[0] == f"../{topic}" else m[0], files[guide]
+                )
+            with self.subTest(topic=topic), self.assertRaisesRegex(ValueError, "missing guide links"):
+                checker.check_links(files)
+
+    def test_topics_obey_mode_in_both_directions(self) -> None:
+        for source, target in (
+            ("guides/04-modern-adaptation.md", "topics/classical/character-voice.md"),
+            ("topics/classical/character-voice.md", "guides/04-modern-adaptation.md"),
+            ("topics/modern/actions-and-details.md", "topics/classical/plot-and-chapters.md"),
+        ):
+            link = posixpath.relpath(target, posixpath.dirname(source))
+            changed = self.files[source] + f"\n[test]({link})"
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, "cross-mode"):
+                checker.check_links({**self.files, source: changed})
+
     def test_entry_cannot_route_modern_to_classical(self) -> None:
         skill = self.files["SKILL.md"].replace(
             "guides/04-modern-adaptation.md)", "guides/01-voice-and-lexicon.md)", 1
@@ -97,10 +128,11 @@ class PackageTests(unittest.TestCase):
             checker.check_sources({**self.files, path: json.dumps(data)})
 
     def test_locator_must_belong_to_the_right_book_and_be_in_range(self) -> None:
+        topic = "topics/modern/objects-and-plot.md"
         for ref in ("ldj:part0307:P0001", "lcj:part0307:P0000", "lcj:part0307:P0091–P0089",
                     "lcj:part0307:P0002–P9999"):
             with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "source out of bounds"):
-                checker.check_sources({**self.files, "example.md": ref})
+                checker.check_sources({**self.files, topic: self.files[topic] + f"\n{ref}"})
 
 
 if __name__ == "__main__":
